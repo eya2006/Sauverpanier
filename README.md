@@ -1,17 +1,51 @@
-# sauvepanier
+# SauvePanier
 
-A new Flutter project.
+Application mobile Flutter anti-gaspillage alimentaire. Les commerces et les associations publient leurs invendus du jour sous forme de « paniers surprise », vendus à prix réduit en dinars ou offerts en don gratuit. Les clients les trouvent près de chez eux, les réservent et viennent les récupérer pendant le créneau de retrait.
 
-## Getting Started
+## Fonctionnalités
 
-This project is a starting point for a Flutter application.
+**Espace client**
+- Liste des paniers disponibles avec recherche, filtres par catégorie, gratuits et favoris
+- Gestes : appui (détail), double appui (favori), appui long (aperçu), balayage (masquer)
+- Grille des catégories (boulangerie, restaurant, épicerie, etc.)
+- Détail du panier : compte à rebours du retrait, itinéraire, appel du commerce, partage
+- Réservation : nombre de paniers, sac réutilisable
+- Écran « Mon impact » : repas sauvés, dinars économisés, CO₂ évité, badges
 
-A few resources to get you started if this is your first Flutter project:
+**Espace association / commerce**
+- Tableau de bord : paniers publiés, réservés et retirés
+- Suivi des réservations (case à cocher ou double appui)
+- Publication d'un panier : payant ou don gratuit, valeur, prix, quantité, créneau
+- Retrait d'un panier par balayage
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+**Général** : choix du profil au démarrage, thème clair et sombre.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Structure
+
+```
+lib/
+├── main.dart
+├── models/      Panier, Reservation, données de démonstration
+├── screens/     les écrans de l'application
+└── widgets/     PanierCard, StatCard, CountdownBadge
+assets/images/   logo
+```
+
+## Lancer le projet
+
+```
+flutter pub get
+flutter run -d chrome
+```
+
+Sur Android : démarrer un émulateur puis `flutter run`.
+
+## Paquets utilisés
+
+- `url_launcher` : itinéraire (cartes) et appel du commerce
+- `share_plus` : partage d'un panier
+
+## Équipe
+
+- Eya Ellouze
+- Baya Krichen
