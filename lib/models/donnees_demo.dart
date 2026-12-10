@@ -2,6 +2,8 @@ import 'panier.dart';
 import 'reservation.dart';
 
 // Données partagées par toute l'application (pas de serveur pour la démo)
+// Données de démonstration partagées par l'espace client et l'espace association
+// (listes statiques en mémoire : pas de serveur dans cette version).
 class DonneesDemo {
   static const String moi = 'Moi';
   static const String association = 'Association Ness El Khir';

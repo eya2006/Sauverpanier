@@ -12,6 +12,7 @@ class CategoriesScreen extends StatelessWidget {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
+          // [EXIGENCE GridView] Grille de 2 colonnes, une case par catégorie.
           child: GridView.count(
             crossAxisCount: 2,
             padding: const EdgeInsets.all(16),

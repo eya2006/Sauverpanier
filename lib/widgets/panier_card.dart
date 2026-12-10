@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/panier.dart';
 
+// [EXIGENCE StatelessWidget] La carte affiche seulement les données reçues ;
+// les actions sont des fonctions passées par l'écran parent (callbacks).
 class PanierCard extends StatelessWidget {
   final Panier panier;
   final VoidCallback onTap;
@@ -30,6 +32,8 @@ class PanierCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: colors.outlineVariant),
       ),
+      // [EXIGENCE Gestes] InkWell gère onTap, onDoubleTap et onLongPress
+      // avec un effet visuel (ondulation) au toucher.
       child: InkWell(
         onTap: onTap,
         onDoubleTap: onDoubleTap,
@@ -37,6 +41,7 @@ class PanierCard extends StatelessWidget {
         child: Row(
           children: [
             // Image + badge (Stack)
+            // [EXIGENCE Stack] L'image et le badge (« Gratuit », « Plus que 2 ») sont superposés.
             Stack(
               children: [
                 Container(
@@ -45,6 +50,7 @@ class PanierCard extends StatelessWidget {
                   color: c.withValues(alpha: 0.15),
                  child: p.image.isEmpty
                     ? Icon(p.categorie.icon, size: 40, color: c)
+                    // [EXIGENCE Image.asset] Photo locale du panier, déclarée dans pubspec.yaml.
                     : Image.asset(
                         p.image,
                         fit: BoxFit.cover,

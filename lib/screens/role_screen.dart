@@ -5,6 +5,7 @@ import 'client_home_screen.dart';
 
 enum Profil { client, association }
 
+// [EXIGENCE StatefulWidget] L'écran garde en mémoire le profil choisi (_profil).
 class RoleScreen extends StatefulWidget {
   const RoleScreen({super.key});
 
@@ -15,6 +16,8 @@ class RoleScreen extends StatefulWidget {
 class _RoleScreenState extends State<RoleScreen> {
   Profil _profil = Profil.client;
 
+  // [EXIGENCE Navigation] Navigator.push ouvre un nouvel écran par-dessus
+  // le précédent ; le bouton retour (Navigator.pop) y revient.
   void _continuer() {
     Navigator.push(
       context,
@@ -38,6 +41,7 @@ class _RoleScreenState extends State<RoleScreen> {
       padding: const EdgeInsets.only(bottom: 12),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
+        // [EXIGENCE Événements] onTap + setState : le choix change et l'écran se redessine.
         onTap: () => setState(() => _profil = profil),
         child: Container(
           padding: const EdgeInsets.all(16),
@@ -94,6 +98,8 @@ class _RoleScreenState extends State<RoleScreen> {
                     borderRadius: BorderRadius.circular(24),
                   ),
                   clipBehavior: Clip.antiAlias,
+                  // [EXIGENCE Image.asset] Image locale déclarée dans pubspec.yaml (assets/images/).
+                  // errorBuilder affiche une icône si l'image est introuvable.
                   child: Image.asset(
                     'assets/images/logo.png',
                     fit: BoxFit.cover,

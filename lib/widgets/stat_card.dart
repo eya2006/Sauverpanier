@@ -44,6 +44,7 @@ class StatCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Valeur animée de 0 jusqu'au résultat
+                // Animation : la valeur monte de 0 jusqu'au résultat en 0,9 seconde.
                 TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0, end: value),
                   duration: const Duration(milliseconds: 900),

@@ -7,6 +7,7 @@ import '../models/reservation.dart';
 import '../widgets/countdown_badge.dart';
 import 'reservation_screen.dart';
 
+// [EXIGENCE Navigation + données] Reçoit un objet Panier complet par son constructeur.
 class PanierDetailScreen extends StatefulWidget {
   final Panier panier;
   const PanierDetailScreen({super.key, required this.panier});
@@ -23,6 +24,8 @@ class _PanierDetailScreenState extends State<PanierDetailScreen> {
         .showSnackBar(SnackBar(content: Text(texte)));
   }
 
+  // [EXIGENCE API de l'appareil] url_launcher ouvre une autre application
+  // (Google Maps pour l'itinéraire, le téléphone pour l'appel).
   Future<void> _ouvrir(Uri uri, String erreur) async {
     try {
       if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
@@ -42,6 +45,7 @@ class _PanierDetailScreenState extends State<PanierDetailScreen> {
   void _appeler() =>
       _ouvrir(Uri.parse('tel:${p.telephone}'), 'Impossible de lancer l\'appel');
 
+  // [EXIGENCE Partage] share_plus ouvre le menu de partage du téléphone (WhatsApp, SMS...).
   Future<void> _partager() async {
     final prix = p.gratuit ? 'offert gratuitement' : '${p.prixReduit.toStringAsFixed(0)} DT au lieu de ${p.prixInitial.toStringAsFixed(0)} DT';
     try {
@@ -55,6 +59,8 @@ class _PanierDetailScreenState extends State<PanierDetailScreen> {
     }
   }
 
+  // [EXIGENCE Navigation avec retour de données] await Navigator.push attend
+  // que l'écran Réservation se ferme et récupère la Reservation renvoyée par pop.
   Future<void> _reserver() async {
     final reservation = await Navigator.push<Reservation>(
       context,
@@ -168,6 +174,7 @@ class _PanierDetailScreenState extends State<PanierDetailScreen> {
                 ],
               ),
               const SizedBox(height: 12),
+              // Compte à rebours (widget réutilisable dans widgets/countdown_badge.dart).
               CountdownBadge(debut: p.debutRetrait, fin: p.finRetrait),
               const SizedBox(height: 16),
               // Prix
@@ -200,6 +207,8 @@ class _PanierDetailScreenState extends State<PanierDetailScreen> {
                 ],
               ),
               const SizedBox(height: 20),
+              // [EXIGENCE Boutons] ElevatedButton + onPressed ; null désactive le bouton
+              // quand le panier n'est plus disponible.
               ElevatedButton.icon(
                 onPressed: p.disponible ? _reserver : null,
                 icon: const Icon(Icons.shopping_bag),

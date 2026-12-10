@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 // Compte à rebours jusqu'à la fin du créneau de retrait
+// [EXIGENCE StatefulWidget] L'heure affichée change chaque seconde : c'est un état.
 class CountdownBadge extends StatefulWidget {
   final DateTime debut;
   final DateTime fin;
@@ -18,12 +19,25 @@ class _CountdownBadgeState extends State<CountdownBadge> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      setState(() => _now = DateTime.now());
-    });
+    // Inutile de lancer le minuteur si le retrait est déjà terminé
+    if (_now.isBefore(widget.fin)) {
+      _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    }
+  }
+
+  void _tick() {
+    if (!mounted) return;
+    final maintenant = DateTime.now();
+    setState(() => _now = maintenant);
+    // Le créneau est fini : on arrête le minuteur pour ne plus reconstruire
+    if (!maintenant.isBefore(widget.fin)) {
+      _timer?.cancel();
+      _timer = null;
+    }
   }
 
   @override
+  // dispose : on arrête le minuteur quand le widget disparaît (évite une fuite mémoire).
   void dispose() {
     _timer?.cancel();
     super.dispose();

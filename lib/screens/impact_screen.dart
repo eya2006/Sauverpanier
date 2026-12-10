@@ -3,6 +3,7 @@ import '../models/panier.dart';
 import '../models/reservation.dart';
 import '../widgets/stat_card.dart';
 
+// [EXIGENCE StatelessWidget] Reçoit la liste des réservations et calcule les totaux.
 class ImpactScreen extends StatelessWidget {
   final List<Reservation> reservations;
   const ImpactScreen({super.key, required this.reservations});
@@ -71,11 +72,12 @@ class ImpactScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
+              // [EXIGENCE GridView] Grille de 2 colonnes pour les 4 statistiques.
               GridView.count(
                 crossAxisCount: 2,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                childAspectRatio: 2.0,
+                childAspectRatio: 1.6,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
                 children: [

@@ -3,6 +3,8 @@ import '../models/donnees_demo.dart';
 import '../models/panier.dart';
 import '../models/reservation.dart';
 
+// [EXIGENCE Formulaire] Choix de la quantité, Checkbox et TextField ;
+// l'état (quantité, sac) change avec setState.
 class ReservationScreen extends StatefulWidget {
   final Panier panier;
   const ReservationScreen({super.key, required this.panier});
@@ -24,6 +26,7 @@ class _ReservationScreenState extends State<ReservationScreen> {
     super.dispose();
   }
 
+  // [EXIGENCE Navigation] Navigator.pop renvoie un objet Reservation à l'écran précédent.
   void _confirmer() {
     Navigator.pop(
       context,
@@ -83,6 +86,7 @@ class _ReservationScreenState extends State<ReservationScreen> {
                 ],
               ),
               const SizedBox(height: 8),
+              // [EXIGENCE Checkbox] onChanged met à jour _sac avec setState.
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
                 value: _sac,
@@ -121,6 +125,7 @@ class _ReservationScreenState extends State<ReservationScreen> {
                 ),
                 child: const Text('Confirmer la réservation'),
               ),
+              // [EXIGENCE TextButton] Annuler : Navigator.pop sans donnée.
               TextButton(
                 onPressed: () => Navigator.pop(context),
                 child: const Text('Annuler'),

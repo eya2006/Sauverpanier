@@ -5,6 +5,8 @@ import '../models/panier.dart';
 import '../models/reservation.dart';
 import 'publier_panier_screen.dart';
 
+// [EXIGENCE StatefulWidget] Le tableau de bord change quand on publie,
+// coche une réservation ou retire un panier.
 class AssociationHomeScreen extends StatefulWidget {
   const AssociationHomeScreen({super.key});
 
@@ -22,6 +24,8 @@ class _AssociationHomeScreenState extends State<AssociationHomeScreen> {
       .where((r) => r.panier.commerce == _nom)
       .toList();
 
+  // [EXIGENCE Navigation avec retour de données] Récupère le Panier créé
+  // par le formulaire (Navigator.pop) et l'ajoute à la liste.
   Future<void> _publier() async {
     final panier = await Navigator.push<Panier>(
       context,
@@ -129,6 +133,7 @@ class _AssociationHomeScreenState extends State<AssociationHomeScreen> {
                 ),
               for (final r in reservations)
                 Card(
+                  // [EXIGENCE Geste : double appui] Double appui sur une réservation = « retiré ».
                   child: InkWell(
                     onDoubleTap: () => _basculerRetrait(r),
                     child: CheckboxListTile(
@@ -146,6 +151,8 @@ class _AssociationHomeScreenState extends State<AssociationHomeScreen> {
                   style: text.bodySmall?.copyWith(color: colors.onSurfaceVariant)),
               const SizedBox(height: 8),
               for (final p in paniers)
+                // [EXIGENCE Geste : balayage] Balayer un panier publié le retire,
+                // avec un bouton Annuler dans le SnackBar.
                 Dismissible(
                   key: ObjectKey(p),
                   direction: DismissDirection.endToStart,

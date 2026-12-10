@@ -2,6 +2,7 @@ import 'panier.dart';
 
 enum StatutReservation { enAttente, retire }
 
+// [EXIGENCE models/] Une réservation relie un Panier, un client et une quantité.
 class Reservation {
   final Panier panier;
   final String client;

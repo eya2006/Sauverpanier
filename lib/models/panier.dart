@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// Enum : liste fermée de valeurs possibles.
 enum Categorie { boulangerie, restaurant, epicerie, fruitsLegumes, patisserie, platsPrepares }
 
 enum TypePrix { payant, gratuit }
@@ -33,6 +34,8 @@ extension CategorieInfo on Categorie {
       };
 }
 
+// [EXIGENCE models/] Modèle de données : décrit un panier (prix, stock, créneau...).
+// C'est cet objet qui circule entre les écrans.
 class Panier {
   final String id;
   final String titre;

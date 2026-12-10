@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/panier.dart';
 
+// [EXIGENCE Formulaire] TextField, ChoiceChip, Radio, Checkbox, boutons.
 class PublierPanierScreen extends StatefulWidget {
   final String commerce;
   final String adresse;
@@ -31,6 +32,7 @@ class _PublierPanierScreenState extends State<PublierPanierScreen> {
   String? _erreur;
 
   @override
+  // Les TextEditingController sont libérés pour éviter les fuites mémoire.
   void dispose() {
     _titreCtrl.dispose();
     _descCtrl.dispose();
@@ -43,6 +45,8 @@ class _PublierPanierScreenState extends State<PublierPanierScreen> {
   double? _nombre(TextEditingController c) =>
       double.tryParse(c.text.trim().replaceAll(',', '.'));
 
+  // Validation des champs : si une erreur est trouvée, elle s'affiche et on s'arrête.
+  // Sinon, le nouveau Panier est renvoyé à l'espace association avec Navigator.pop.
   void _publier() {
     final valeur = _nombre(_valeurCtrl);
     final prix = _type == TypePrix.gratuit ? 0.0 : _nombre(_prixCtrl);
@@ -136,6 +140,7 @@ class _PublierPanierScreenState extends State<PublierPanierScreen> {
               ),
               const SizedBox(height: 16),
               Text('Type de panier', style: text.titleSmall),
+              // [EXIGENCE RadioButton] RadioGroup : un seul choix possible, Payant ou Don gratuit.
               RadioGroup<TypePrix>(
                 groupValue: _type,
                 onChanged: (v) {

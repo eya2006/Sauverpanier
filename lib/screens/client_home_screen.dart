@@ -7,6 +7,7 @@ import 'package:sauvepanier/screens/categories_screen.dart';
 import 'package:sauvepanier/screens/impact_screen.dart';
 import 'package:sauvepanier/screens/panier_detail_screen.dart';
 
+// [EXIGENCE StatefulWidget] L'accueil garde la recherche, les filtres et les paniers masqués.
 class ClientHomeScreen extends StatefulWidget {
   const ClientHomeScreen({super.key});
 
@@ -21,6 +22,8 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
   bool _favorisSeulement = false;
   final Set<Panier> _masques = {};
 
+  // Getter : recalcule la liste filtrée (texte + catégorie + gratuits + favoris)
+  // à chaque reconstruction de l'écran.
   List<Panier> get _paniersVisibles {
     final q = _recherche.toLowerCase();
     return DonneesDemo.paniers.where((p) {
@@ -33,6 +36,8 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
     }).toList();
   }
 
+  // [EXIGENCE Navigation + données] Le Panier est passé au détail par son constructeur.
+  // Au retour, setState met à jour l'écran (stock, favoris).
   Future<void> _ouvrirDetail(Panier p) async {
     await Navigator.push(
       context,
@@ -50,6 +55,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
     ));
   }
 
+  // Aperçu rapide (appui long) : showModalBottomSheet affiche une feuille en bas de l'écran.
   void _apercu(Panier p) {
     showModalBottomSheet(
       context: context,
@@ -102,6 +108,8 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
     ));
   }
 
+  // [EXIGENCE Navigation] Navigator.push<Categorie> : l'écran Catégories renvoie
+  // la catégorie choisie avec Navigator.pop(context, c).
   Future<void> _ouvrirCategories() async {
     final c = await Navigator.push<Categorie>(
       context,
@@ -209,6 +217,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                       borderSide: BorderSide.none,
                     ),
                   ),
+                  // [EXIGENCE TextField + onChanged] Chaque lettre tapée met à jour la recherche.
                   onChanged: (v) => setState(() => _recherche = v),
                 ),
               ),
@@ -263,11 +272,14 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                           ],
                         ),
                       )
+                    // [EXIGENCE ListView] ListView.builder construit seulement les cartes visibles
+                    // à l'écran : performant même avec beaucoup de paniers.
                     : ListView.builder(
                         padding: const EdgeInsets.only(bottom: 24),
                         itemCount: visibles.length,
                         itemBuilder: (context, i) {
                           final p = visibles[i];
+                          // [EXIGENCE Geste : balayage] Dismissible : balayer la carte vers la gauche la masque.
                           return Dismissible(
                             key: ObjectKey(p),
                             direction: DismissDirection.endToStart,
@@ -282,6 +294,8 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                               child: const Icon(Icons.visibility_off, color: Colors.white),
                             ),
                             onDismissed: (_) => _masquer(p),
+                            // [EXIGENCE Gestes] Appui simple → détail, double appui → favori,
+                            // appui long → aperçu rapide (voir InkWell dans PanierCard).
                             child: PanierCard(
                               panier: p,
                               onTap: () => _ouvrirDetail(p),
