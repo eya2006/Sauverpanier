@@ -25,6 +25,7 @@ class DonneesDemo {
       finRetrait: _dans(90),
       adresse: 'Avenue Habib Bourguiba, Tunis',
       telephone: '+21671000001',
+      image: 'assets/images/pain.jpg',
       vegetarien: true,
     ),
     Panier(
@@ -41,6 +42,7 @@ class DonneesDemo {
       finRetrait: _dans(150),
       adresse: 'Rue de Rome, Tunis',
       telephone: '+21671000002',
+      image: 'assets/images/plats.jpg',
     ),
     Panier(
       id: 'p3',
@@ -56,6 +58,7 @@ class DonneesDemo {
       finRetrait: _dans(120),
       adresse: adresseAssociation,
       telephone: '+21671000003',
+      image: 'assets/images/repas_solidaire.jpg',
     ),
     Panier(
       id: 'p4',
@@ -71,6 +74,7 @@ class DonneesDemo {
       finRetrait: _dans(45),
       adresse: 'Rue de Palestine, Lafayette, Tunis',
       telephone: '+21671000004',
+      image: 'assets/images/fruits_legumes.jpg',
       vegetarien: true,
     ),
     Panier(
@@ -87,6 +91,7 @@ class DonneesDemo {
       finRetrait: _dans(120),
       adresse: 'Avenue de la Liberté, Tunis',
       telephone: '+21671000005',
+      image: 'assets/images/gateaux.jpg',
       vegetarien: true,
     ),
     Panier(
@@ -103,6 +108,7 @@ class DonneesDemo {
       finRetrait: _dans(180),
       adresse: adresseAssociation,
       telephone: '+21671000003',
+      image: 'assets/images/colis_epicerie.jpg',
     ),
   ];
 

@@ -48,12 +48,8 @@ class PanierCard extends StatelessWidget {
                     : Image.asset(
                         p.image,
                         fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          debugPrint('ERREUR IMAGE : ${p.image}');
-                          debugPrint('DETAIL ERREUR : $error');
-
-                          return Icon(p.categorie.icon, size: 40, color: c);
-                        },
+                        errorBuilder: (context, error, stackTrace) =>
+                            Icon(p.categorie.icon, size: 40, color: c),
                       ),
                 ),
                 if (p.gratuit)
